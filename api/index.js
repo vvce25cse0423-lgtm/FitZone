@@ -474,11 +474,10 @@ app.get('/admin/workouts', requireRole('ADMIN'), wrap(async (req, res) => {
 // Error handler
 app.use((err, req, res, next) => {
   console.error(err);
+  const safeDetail = String(err.message || 'Unknown error').replace(/postgresql:\/\/[^\s]+/gi, '[REDACTED_URL]');
   res.status(500).render('error', {
     title: 'Server Error',
-    message: process.env.NODE_ENV === 'production'
-      ? 'Could not connect to database or process request. Check Vercel Environment Variables (DATABASE_URL).'
-      : err.message
+    message: `Database/Server error: ${safeDetail}`
   });
 });
 

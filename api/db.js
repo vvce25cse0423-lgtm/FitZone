@@ -11,24 +11,31 @@ function buildPoolConfig() {
     process.env.SUPABASE_DB_URL ||
     '';
 
+  if (!connStr) {
+    throw new Error('DATABASE_URL environment variable is not set in Vercel.');
+  }
+
   if (connStr.startsWith('jdbc:')) {
     connStr = connStr.slice(5);
   }
 
+  const isLocal = connStr.includes('localhost') || connStr.includes('127.0.0.1');
+
+  // Strip sslmode query param so pg does not override ssl: { rejectUnauthorized: false }
+  const cleanConnStr = connStr.replace(/([?&])sslmode=[^&]*&?/i, '$1').replace(/[?&]$/, '');
+
   const config = {
-    connectionString: connStr,
+    connectionString: cleanConnStr,
     max: 5,
     idleTimeoutMillis: 10000,
     connectionTimeoutMillis: 15000,
-    ssl: connStr.includes('localhost') || connStr.includes('127.0.0.1')
-      ? false
-      : { rejectUnauthorized: false }
+    ssl: isLocal ? false : { rejectUnauthorized: false }
   };
 
-  if (process.env.SUPABASE_DB_USERNAME && !connStr.includes('@')) {
+  if (process.env.SUPABASE_DB_USERNAME && !cleanConnStr.includes('@')) {
     config.user = process.env.SUPABASE_DB_USERNAME;
   }
-  if (process.env.SUPABASE_DB_PASSWORD && !connStr.includes('@')) {
+  if (process.env.SUPABASE_DB_PASSWORD && !cleanConnStr.includes('@')) {
     config.password = process.env.SUPABASE_DB_PASSWORD;
   }
   return config;
