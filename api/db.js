@@ -15,30 +15,60 @@ function buildPoolConfig() {
     throw new Error('DATABASE_URL environment variable is not set in Vercel.');
   }
 
+  connStr = connStr.trim();
   if (connStr.startsWith('jdbc:')) {
     connStr = connStr.slice(5);
   }
 
-  const isLocal = connStr.includes('localhost') || connStr.includes('127.0.0.1');
+  // Strip query string (?sslmode=..., etc.) and parse credentials safely
+  // using lastIndexOf('@') so special characters like '@' in passwords never break parsing.
+  const withoutProto = connStr.replace(/^postgres(ql)?:\/\//i, '');
+  const queryIdx = withoutProto.indexOf('?');
+  const mainPart = queryIdx >= 0 ? withoutProto.slice(0, queryIdx) : withoutProto;
 
-  // Strip sslmode query param so pg does not override ssl: { rejectUnauthorized: false }
-  const cleanConnStr = connStr.replace(/([?&])sslmode=[^&]*&?/i, '$1').replace(/[?&]$/, '');
+  const atIdx = mainPart.lastIndexOf('@');
+  let user = process.env.SUPABASE_DB_USERNAME || 'postgres';
+  let password = process.env.SUPABASE_DB_PASSWORD || '';
+  let hostPortDb = mainPart;
 
-  const config = {
-    connectionString: cleanConnStr,
+  if (atIdx >= 0) {
+    const credsPart = mainPart.slice(0, atIdx);
+    hostPortDb = mainPart.slice(atIdx + 1);
+    const colonIdx = credsPart.indexOf(':');
+    if (colonIdx >= 0) {
+      user = credsPart.slice(0, colonIdx);
+      const rawPass = credsPart.slice(colonIdx + 1);
+      try {
+        password = decodeURIComponent(rawPass);
+      } catch {
+        password = rawPass;
+      }
+    } else if (credsPart) {
+      user = credsPart;
+    }
+  }
+
+  const slashIdx = hostPortDb.indexOf('/');
+  const hostPort = slashIdx >= 0 ? hostPortDb.slice(0, slashIdx) : hostPortDb;
+  const database = slashIdx >= 0 ? (hostPortDb.slice(slashIdx + 1) || 'postgres') : 'postgres';
+
+  const portColonIdx = hostPort.lastIndexOf(':');
+  const host = portColonIdx >= 0 ? hostPort.slice(0, portColonIdx) : hostPort;
+  const port = portColonIdx >= 0 ? Number(hostPort.slice(portColonIdx + 1)) || 5432 : 5432;
+
+  const isLocal = host === 'localhost' || host === '127.0.0.1';
+
+  return {
+    host,
+    port,
+    database,
+    user,
+    password,
     max: 5,
     idleTimeoutMillis: 10000,
     connectionTimeoutMillis: 15000,
     ssl: isLocal ? false : { rejectUnauthorized: false }
   };
-
-  if (process.env.SUPABASE_DB_USERNAME && !cleanConnStr.includes('@')) {
-    config.user = process.env.SUPABASE_DB_USERNAME;
-  }
-  if (process.env.SUPABASE_DB_PASSWORD && !cleanConnStr.includes('@')) {
-    config.password = process.env.SUPABASE_DB_PASSWORD;
-  }
-  return config;
 }
 
 function getPool() {
