@@ -1,0 +1,54 @@
+<%- include('../partials/head', { pageTitle: 'Trainer Assignments' }) %>
+<%- include('../partials/navbar') %>
+<div class="container py-4">
+    <%- include('../partials/portal-nav', { role: 'ADMIN', active: 'assignments' }) %>
+    <%- include('../partials/alerts') %>
+
+    <div class="row g-4">
+        <div class="col-lg-4">
+            <div class="fz-card">
+                <h5 class="fw-bold mb-3">Assign Trainer</h5>
+                <form action="/admin/assignments/assign" method="post">
+                    <div class="mb-3">
+                        <label class="form-label small">Member</label>
+                        <select name="memberId" class="form-select fz-input" required>
+                            <% members.forEach(m => { %><option value="<%= m.id %>"><%= m.full_name %> (<%= m.email %>)</option><% }) %>
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label small">Trainer</label>
+                        <select name="trainerId" class="form-select fz-input" required>
+                            <% trainers.forEach(t => { %><option value="<%= t.id %>"><%= t.full_name %> — <%= t.specialization %></option><% }) %>
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label small">Notes</label>
+                        <textarea name="notes" rows="2" class="form-control fz-input"></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-fz-primary w-100">Assign Coach</button>
+                </form>
+            </div>
+        </div>
+        <div class="col-lg-8">
+            <div class="fz-card">
+                <h5 class="fw-bold mb-3">Current Assignments</h5>
+                <div class="table-responsive">
+                    <table class="table table-dark table-hover align-middle mb-0">
+                        <thead><tr><th>Member</th><th>Trainer</th><th>Date</th><th>Status</th></tr></thead>
+                        <tbody>
+                            <% assignments.forEach(a => { %>
+                                <tr>
+                                    <td class="fw-semibold"><%= a.member_name %></td>
+                                    <td class="fz-accent"><%= a.trainer_name %></td>
+                                    <td><%= String(a.assigned_date).slice(0,10) %></td>
+                                    <td><span class="fz-pill fz-pill-active"><%= a.active ? 'ACTIVE' : 'INACTIVE' %></span></td>
+                                </tr>
+                            <% }) %>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<%- include('../partials/footer') %>

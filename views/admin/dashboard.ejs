@@ -1,0 +1,24 @@
+<%- include('../partials/head', { pageTitle: 'Admin Dashboard' }) %>
+<%- include('../partials/navbar') %>
+<div class="container py-4">
+    <%- include('../partials/portal-nav', { role: 'ADMIN', active: 'dashboard' }) %>
+    <%- include('../partials/alerts') %>
+
+    <h2 class="fw-bold mb-4">Admin Control Center</h2>
+
+    <div class="row g-4">
+        <div class="col-md-3 col-6">
+            <div class="fz-card"><div class="small fz-text-muted">Total Members</div><div class="fz-stat-value fz-accent fs-3"><%= stats.totalMembers %></div></div>
+        </div>
+        <div class="col-md-3 col-6">
+            <div class="fz-card"><div class="small fz-text-muted">Active Trainers</div><div class="fz-stat-value fs-3"><%= stats.totalTrainers %></div></div>
+        </div>
+        <div class="col-md-3 col-6">
+            <div class="fz-card"><div class="small fz-text-muted">Active Memberships</div><div class="fz-stat-value fz-accent fs-3"><%= stats.activeMemberships %></div></div>
+        </div>
+        <div class="col-md-3 col-6">
+            <div class="fz-card"><div class="small fz-text-muted">Total Revenue</div><div class="fz-stat-value fs-3">₹<%= Number(stats.totalRevenue).toLocaleString('en-IN') %></div></div>
+        </div>
+    </div>
+</div>
+<%- include('../partials/footer') %>

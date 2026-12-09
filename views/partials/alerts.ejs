@@ -1,0 +1,12 @@
+<% if (successMessage) { %>
+    <div class="alert alert-success border-0 rounded-3 mb-4"
+         style="background: rgba(183,243,74,0.14); color: #B7F34A; border: 1px solid rgba(183,243,74,0.35) !important;">
+        <span><%= successMessage %></span>
+    </div>
+<% } %>
+<% if (errorMessage) { %>
+    <div class="alert alert-danger border-0 rounded-3 mb-4"
+         style="background: rgba(255,92,92,0.14); color: #ff8080; border: 1px solid rgba(255,92,92,0.35) !important;">
+        <span><%= errorMessage %></span>
+    </div>
+<% } %>

@@ -1,0 +1,54 @@
+<%- include('../partials/head', { pageTitle: 'Manage Trainers' }) %>
+<%- include('../partials/navbar') %>
+<div class="container py-4">
+    <%- include('../partials/portal-nav', { role: 'ADMIN', active: 'trainers' }) %>
+    <%- include('../partials/alerts') %>
+
+    <div class="row g-4">
+        <div class="col-lg-4">
+            <div class="fz-card">
+                <h5 class="fw-bold mb-3"><%= editTrainer ? 'Edit Trainer' : 'Add Trainer' %></h5>
+                <form action="/admin/trainers/save" method="post">
+                    <input type="hidden" name="id" value="<%= editTrainer ? editTrainer.id : '' %>">
+                    <div class="mb-2"><label class="form-label small">Full Name</label><input type="text" name="fullName" class="form-control fz-input" value="<%= editTrainer ? editTrainer.full_name : '' %>" required></div>
+                    <div class="mb-2"><label class="form-label small">Email</label><input type="email" name="email" class="form-control fz-input" value="<%= editTrainer ? editTrainer.email : '' %>" required></div>
+                    <div class="mb-2"><label class="form-label small">Phone</label><input type="text" name="phone" class="form-control fz-input" value="<%= editTrainer ? editTrainer.phone : '' %>" required></div>
+                    <div class="mb-2"><label class="form-label small">Specialization</label><input type="text" name="specialization" class="form-control fz-input" value="<%= editTrainer ? editTrainer.specialization : '' %>" required></div>
+                    <div class="mb-2"><label class="form-label small">Experience (years)</label><input type="number" min="0" name="experienceYears" class="form-control fz-input" value="<%= editTrainer ? editTrainer.experience_years : 2 %>" required></div>
+                    <div class="mb-2"><label class="form-label small">Photo URL</label><input type="url" name="profileImageUrl" class="form-control fz-input" value="<%= editTrainer ? (editTrainer.profile_image_url || '') : '' %>"></div>
+                    <div class="mb-2"><label class="form-label small">Bio</label><textarea name="bio" rows="2" class="form-control fz-input"><%= editTrainer ? (editTrainer.bio || '') : '' %></textarea></div>
+                    <div class="mb-3"><label class="form-label small">Password <%= editTrainer ? '(leave blank to keep)' : '' %></label><input type="password" name="password" class="form-control fz-input" <%= editTrainer ? '' : 'required' %>></div>
+                    <button type="submit" class="btn btn-fz-primary w-100">Save Trainer</button>
+                </form>
+            </div>
+        </div>
+        <div class="col-lg-8">
+            <div class="fz-card">
+                <h5 class="fw-bold mb-3">Trainers</h5>
+                <div class="table-responsive">
+                    <table class="table table-dark table-hover align-middle mb-0">
+                        <thead><tr><th>Name</th><th>Specialization</th><th>Exp</th><th>Actions</th></tr></thead>
+                        <tbody>
+                            <% trainers.forEach(t => { %>
+                                <tr>
+                                    <td><div class="fw-semibold"><%= t.full_name %></div><div class="small fz-text-muted"><%= t.email %></div></td>
+                                    <td><%= t.specialization %></td>
+                                    <td><%= t.experience_years %> yrs</td>
+                                    <td>
+                                        <div class="d-flex gap-1">
+                                            <a href="/admin/trainers?editId=<%= t.id %>" class="btn btn-sm btn-fz-outline">Edit</a>
+                                            <form action="/admin/trainers/delete/<%= t.id %>" method="post" class="m-0">
+                                                <button type="submit" class="btn btn-sm btn-outline-danger">Del</button>
+                                            </form>
+                                        </div>
+                                    </td>
+                                </tr>
+                            <% }) %>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<%- include('../partials/footer') %>

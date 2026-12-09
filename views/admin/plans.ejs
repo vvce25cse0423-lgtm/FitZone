@@ -1,0 +1,50 @@
+<%- include('../partials/head', { pageTitle: 'Manage Plans' }) %>
+<%- include('../partials/navbar') %>
+<div class="container py-4">
+    <%- include('../partials/portal-nav', { role: 'ADMIN', active: 'plans' }) %>
+    <%- include('../partials/alerts') %>
+
+    <div class="row g-4">
+        <div class="col-lg-4">
+            <div class="fz-card">
+                <h5 class="fw-bold mb-3"><%= editPlan ? 'Edit Plan' : 'Add Plan' %></h5>
+                <form action="/admin/plans/save" method="post">
+                    <input type="hidden" name="id" value="<%= editPlan ? editPlan.id : '' %>">
+                    <div class="mb-2"><label class="form-label small">Name</label><input type="text" name="name" class="form-control fz-input" value="<%= editPlan ? editPlan.name : '' %>" required></div>
+                    <div class="row g-2 mb-2">
+                        <div class="col-6"><label class="form-label small">Months</label><input type="number" min="1" name="durationMonths" class="form-control fz-input" value="<%= editPlan ? editPlan.duration_months : 1 %>" required></div>
+                        <div class="col-6"><label class="form-label small">Price (₹)</label><input type="number" min="0" step="0.01" name="price" class="form-control fz-input" value="<%= editPlan ? editPlan.price : 999 %>" required></div>
+                    </div>
+                    <div class="mb-2"><label class="form-label small">Description</label><textarea name="description" rows="2" class="form-control fz-input" required><%= editPlan ? editPlan.description : '' %></textarea></div>
+                    <div class="mb-2"><label class="form-label small">Features (pipe | separated)</label><textarea name="features" rows="2" class="form-control fz-input" required><%= editPlan ? editPlan.features : '' %></textarea></div>
+                    <div class="form-check mb-3">
+                        <input class="form-check-input" type="checkbox" name="popular" value="true" id="popCheck" <%= editPlan && editPlan.popular ? 'checked' : '' %>>
+                        <label class="form-check-label small" for="popCheck">Mark as Most Popular</label>
+                    </div>
+                    <button type="submit" class="btn btn-fz-primary w-100">Save Plan</button>
+                </form>
+            </div>
+        </div>
+        <div class="col-lg-8">
+            <div class="fz-card">
+                <h5 class="fw-bold mb-3">Membership Plans</h5>
+                <div class="table-responsive">
+                    <table class="table table-dark table-hover align-middle mb-0">
+                        <thead><tr><th>Name</th><th>Duration</th><th>Price</th><th>Action</th></tr></thead>
+                        <tbody>
+                            <% plans.forEach(p => { %>
+                                <tr>
+                                    <td class="fw-semibold"><%= p.name %> <% if (p.popular) { %><span class="fz-badge-accent ms-1">Popular</span><% } %></td>
+                                    <td><%= p.duration_months %> mo</td>
+                                    <td class="fz-accent">₹<%= Number(p.price).toLocaleString('en-IN') %></td>
+                                    <td><a href="/admin/plans?editId=<%= p.id %>" class="btn btn-sm btn-fz-outline">Edit</a></td>
+                                </tr>
+                            <% }) %>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<%- include('../partials/footer') %>

@@ -1,0 +1,41 @@
+<nav class="navbar navbar-expand-lg navbar-dark sticky-top fz-navbar">
+    <div class="container">
+        <a class="navbar-brand fz-logo" href="/">
+            <span class="fz-logo-badge">FZ</span>
+            <span>FIT<span class="fz-accent">ZONE</span></span>
+        </a>
+        <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#fzNavbar">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="fzNavbar">
+            <ul class="navbar-nav mx-auto mb-2 mb-lg-0">
+                <li class="nav-item"><a class="nav-link fz-nav-link" href="/#about">About</a></li>
+                <li class="nav-item"><a class="nav-link fz-nav-link" href="/#plans">Plans</a></li>
+                <li class="nav-item"><a class="nav-link fz-nav-link" href="/#trainers">Trainers</a></li>
+                <li class="nav-item"><a class="nav-link fz-nav-link" href="/#facilities">Facilities</a></li>
+                <li class="nav-item"><a class="nav-link fz-nav-link" href="/#contact">Contact</a></li>
+            </ul>
+            <div class="d-flex align-items-center gap-2">
+                <% if (!currentUser) { %>
+                    <div class="d-flex gap-2">
+                        <a href="/login" class="btn btn-fz-outline btn-sm px-3">Login</a>
+                        <a href="/register" class="btn btn-fz-primary btn-sm px-3">Join Now</a>
+                    </div>
+                <% } else { %>
+                    <div class="d-flex align-items-center gap-2">
+                        <% if (currentUser.role === 'ADMIN') { %>
+                            <a href="/admin/dashboard" class="btn btn-fz-primary btn-sm px-3">Admin Dashboard</a>
+                        <% } else if (currentUser.role === 'TRAINER') { %>
+                            <a href="/trainer/dashboard" class="btn btn-fz-primary btn-sm px-3">Trainer Dashboard</a>
+                        <% } else { %>
+                            <a href="/member/dashboard" class="btn btn-fz-primary btn-sm px-3">Member Dashboard</a>
+                        <% } %>
+                        <form action="/logout" method="post" class="m-0">
+                            <button type="submit" class="btn btn-fz-outline btn-sm px-3">Logout</button>
+                        </form>
+                    </div>
+                <% } %>
+            </div>
+        </div>
+    </div>
+</nav>

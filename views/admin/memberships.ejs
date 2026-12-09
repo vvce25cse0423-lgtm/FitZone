@@ -1,0 +1,26 @@
+<%- include('../partials/head', { pageTitle: 'Subscriptions' }) %>
+<%- include('../partials/navbar') %>
+<div class="container py-4">
+    <%- include('../partials/portal-nav', { role: 'ADMIN', active: 'memberships' }) %>
+    <div class="fz-card">
+        <h5 class="fw-bold mb-3">All Member Subscriptions</h5>
+        <div class="table-responsive">
+            <table class="table table-dark table-hover align-middle mb-0">
+                <thead><tr><th>Member</th><th>Plan</th><th>Period</th><th>Status</th><th>Amount</th><th>Reference</th></tr></thead>
+                <tbody>
+                    <% memberships.forEach(m => { %>
+                        <tr>
+                            <td class="fw-semibold"><%= m.member_name %></td>
+                            <td><%= m.plan_name %></td>
+                            <td class="small"><%= String(m.start_date).slice(0,10) %> &rarr; <%= String(m.end_date).slice(0,10) %></td>
+                            <td><span class="fz-pill fz-pill-active"><%= m.status %></span></td>
+                            <td class="fz-accent">₹<%= Number(m.amount_paid).toLocaleString('en-IN') %></td>
+                            <td class="small fz-text-muted"><%= m.payment_reference %></td>
+                        </tr>
+                    <% }) %>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+<%- include('../partials/footer') %>

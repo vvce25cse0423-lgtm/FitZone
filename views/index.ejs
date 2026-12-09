@@ -1,0 +1,250 @@
+<%- include('partials/head', { pageTitle: 'Elite Performance & Gym Management' }) %>
+<%- include('partials/navbar') %>
+
+<!-- Hero Section -->
+<section class="fz-hero">
+    <div class="container py-5">
+        <div class="row align-items-center">
+            <div class="col-lg-8">
+                <div class="fz-hero-eyebrow mb-3">
+                    <i data-lucide="zap" style="width:16px;height:16px;"></i>
+                    <span>Next-Generation Athletic Club</span>
+                </div>
+                <h1 class="fz-hero-title">
+                    BUILD YOUR <br><span>STRONGER SELF.</span>
+                </h1>
+                <p class="fz-hero-subtitle mb-4">
+                    Train with certified performance coaches, track every lift with precision analytics,
+                    and unlock 24/7 access to world-class strength and conditioning zones.
+                </p>
+                <div class="d-flex flex-wrap gap-3">
+                    <a href="/register" class="btn btn-fz-primary btn-lg">Start Your Membership</a>
+                    <a href="#plans" class="btn btn-fz-outline btn-lg">Explore Plans</a>
+                </div>
+                <div class="row g-4 mt-5 pt-3 border-top border-secondary border-opacity-25">
+                    <div class="col-4 col-md-3">
+                        <div class="fz-stat-value fz-accent">24/7</div>
+                        <div class="small fz-text-muted">Elite Access</div>
+                    </div>
+                    <div class="col-4 col-md-3">
+                        <div class="fz-stat-value">15,000+</div>
+                        <div class="small fz-text-muted">Sq. Ft. Arena</div>
+                    </div>
+                    <div class="col-4 col-md-3">
+                        <div class="fz-stat-value fz-accent">100%</div>
+                        <div class="small fz-text-muted">Data-Driven</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Gym Introduction -->
+<section id="about" class="fz-section">
+    <div class="container">
+        <div class="row align-items-center g-5">
+            <div class="col-lg-6">
+                <img src="https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&fit=crop&w=1000&q=80"
+                     alt="FITZONE Strength Floor"
+                     class="img-fluid rounded-4 shadow-lg border border-secondary border-opacity-25">
+            </div>
+            <div class="col-lg-6">
+                <span class="fz-badge-accent mb-3 d-inline-block">Why FITZONE</span>
+                <h2 class="display-5 fw-bold mb-3">Engineered for Discipline, Built for Results.</h2>
+                <p class="fz-text-muted mb-4">
+                    FITZONE combines Olympic-grade strength equipment with a unified digital coaching platform.
+                    No paper logs, no guesswork—your membership, trainer assignments, workout history, and
+                    progress analytics live in one seamless hub.
+                </p>
+                <div class="row g-3">
+                    <div class="col-sm-6">
+                        <div class="fz-card h-100 p-3">
+                            <i data-lucide="activity" class="fz-accent mb-2"></i>
+                            <h6 class="fw-bold mb-1">Smart Workout Tracker</h6>
+                            <p class="small fz-text-muted mb-0">Log sets, reps, and weights with live volume charts.</p>
+                        </div>
+                    </div>
+                    <div class="col-sm-6">
+                        <div class="fz-card h-100 p-3">
+                            <i data-lucide="award" class="fz-accent mb-2"></i>
+                            <h6 class="fw-bold mb-1">Dedicated Coaching</h6>
+                            <p class="small fz-text-muted mb-0">Custom plans crafted by certified strength specialists.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Membership Plans -->
+<section id="plans" class="fz-section fz-section-alt">
+    <div class="container">
+        <div class="text-center mb-5">
+            <span class="fz-badge-accent mb-2 d-inline-block">Memberships</span>
+            <h2 class="display-5 fw-bold">Choose Your Training Tier</h2>
+            <p class="fz-text-muted">Transparent pricing with zero hidden fees. Upgrade anytime.</p>
+        </div>
+        <div class="row g-4 justify-content-center">
+            <% plans.forEach(plan => { %>
+                <div class="col-lg-4 col-md-6">
+                    <div class="fz-card fz-card-lift h-100 d-flex flex-column <%= plan.popular ? 'fz-plan-popular' : '' %>">
+                        <div class="d-flex justify-content-between align-items-center mb-3">
+                            <h4 class="fw-bold mb-0"><%= plan.name %></h4>
+                            <% if (plan.popular) { %>
+                                <span class="fz-badge-accent">Most Popular</span>
+                            <% } %>
+                        </div>
+                        <div class="mb-3">
+                            <span class="display-5 fw-bold fz-accent">₹<%= Number(plan.price).toLocaleString('en-IN') %></span>
+                            <span class="fz-text-muted">/ <%= plan.duration_months %> <%= plan.duration_months === 1 ? 'month' : 'months' %></span>
+                        </div>
+                        <p class="fz-text-muted small mb-4"><%= plan.description %></p>
+                        <ul class="list-unstyled mb-4 flex-grow-1">
+                            <% String(plan.features || '').split('|').filter(Boolean).forEach(feat => { %>
+                                <li class="d-flex align-items-center gap-2 mb-2 small">
+                                    <i data-lucide="check-circle-2" class="fz-accent flex-shrink-0" style="width:16px;height:16px;"></i>
+                                    <span><%= feat %></span>
+                                </li>
+                            <% }) %>
+                        </ul>
+                        <a href="/register" class="btn w-100 <%= plan.popular ? 'btn-fz-primary' : 'btn-fz-outline' %>">
+                            Select <%= plan.name %>
+                        </a>
+                    </div>
+                </div>
+            <% }) %>
+        </div>
+    </div>
+</section>
+
+<!-- Trainer Showcase -->
+<section id="trainers" class="fz-section">
+    <div class="container">
+        <div class="text-center mb-5">
+            <span class="fz-badge-accent mb-2 d-inline-block">Coaching Team</span>
+            <h2 class="display-5 fw-bold">Meet Our Certified Trainers</h2>
+            <p class="fz-text-muted">Specialists in strength, hypertrophy, functional conditioning, and recovery.</p>
+        </div>
+        <div class="row g-4 justify-content-center">
+            <% if (trainers.length === 0) { %>
+                <div class="col-12 text-center">
+                    <div class="fz-card p-4">
+                        <p class="fz-text-muted mb-0">Our certified coaching roster is being updated. Register today to get matched with a coach!</p>
+                    </div>
+                </div>
+            <% } else { %>
+                <% trainers.forEach(trainer => { %>
+                    <div class="col-lg-4 col-md-6">
+                        <div class="fz-card fz-card-lift h-100">
+                            <img src="<%= trainer.profile_image_url || 'https://images.unsplash.com/photo-1571019614242-c5c5dee9f50b?auto=format&fit=crop&w=600&q=80' %>"
+                                 alt="Trainer" class="fz-trainer-img">
+                            <div class="d-flex justify-content-between align-items-start mb-1">
+                                <h5 class="fw-bold mb-0"><%= trainer.full_name %></h5>
+                                <span class="fz-pill fz-pill-active"><%= trainer.experience_years %> yrs exp</span>
+                            </div>
+                            <div class="small fz-accent fw-semibold mb-2"><%= trainer.specialization %></div>
+                            <p class="small fz-text-muted mb-0"><%= trainer.bio %></p>
+                        </div>
+                    </div>
+                <% }) %>
+            <% } %>
+        </div>
+    </div>
+</section>
+
+<!-- Facilities -->
+<section id="facilities" class="fz-section fz-section-alt">
+    <div class="container">
+        <div class="text-center mb-5">
+            <span class="fz-badge-accent mb-2 d-inline-block">Facilities</span>
+            <h2 class="display-5 fw-bold">World-Class Training Zones</h2>
+        </div>
+        <div class="row g-4">
+            <div class="col-md-4">
+                <div class="fz-card h-100">
+                    <img src="https://images.unsplash.com/photo-1581009146145-b5ef050c2e1e?auto=format&fit=crop&w=800&q=80"
+                         alt="Olympic Lifting Zone" class="fz-facility-img">
+                    <h5 class="fw-bold">Olympic Lifting &amp; Free Weights</h5>
+                    <p class="small fz-text-muted mb-0">Calibrated plates, competition power racks, and dumbbells up to 60 kg.</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="fz-card h-100">
+                    <img src="https://images.unsplash.com/photo-1540497077202-7c8a3999166f?auto=format&fit=crop&w=800&q=80"
+                         alt="Cardio & HIIT Turf" class="fz-facility-img">
+                    <h5 class="fw-bold">Conditioning &amp; HIIT Turf</h5>
+                    <p class="small fz-text-muted mb-0">Assault bikes, curved treadmills, sled tracks, and battle ropes.</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="fz-card h-100">
+                    <img src="https://images.unsplash.com/photo-1571902943202-507ec2618e8f?auto=format&fit=crop&w=800&q=80"
+                         alt="Recovery Lounge" class="fz-facility-img">
+                    <h5 class="fw-bold">Recovery &amp; Mobility Studio</h5>
+                    <p class="small fz-text-muted mb-0">Dedicated stretching zone, infrared sauna, and private shower suites.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Testimonials -->
+<section class="fz-section">
+    <div class="container">
+        <div class="text-center mb-5">
+            <span class="fz-badge-accent mb-2 d-inline-block">Member Stories</span>
+            <h2 class="display-5 fw-bold">Real Transformations</h2>
+        </div>
+        <div class="row g-4">
+            <div class="col-md-4">
+                <div class="fz-card h-100">
+                    <p class="fz-text-muted mb-3">“Having my workout volume tracked automatically and reviewed by my trainer pushed my squat up 35 kg in 3 months.”</p>
+                    <div class="fw-bold">Aarav Mehta</div>
+                    <div class="small fz-accent">Standard Member</div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="fz-card h-100">
+                    <p class="fz-text-muted mb-3">“The atmosphere at FITZONE is unmatched. Clean equipment, zero wait times, and coaches who genuinely care.”</p>
+                    <div class="fw-bold">Priya Nair</div>
+                    <div class="small fz-accent">Premium Member</div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="fz-card h-100">
+                    <p class="fz-text-muted mb-3">“Best gym in the city. I love checking my membership status and logging sets right after every session.”</p>
+                    <div class="fw-bold">Kabir Verma</div>
+                    <div class="small fz-accent">Basic Member</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Contact Section -->
+<section id="contact" class="fz-section fz-section-alt">
+    <div class="container">
+        <div class="fz-card p-4 p-lg-5">
+            <div class="row align-items-center g-4">
+                <div class="col-lg-7">
+                    <span class="fz-badge-accent mb-2 d-inline-block">Visit Us</span>
+                    <h2 class="fw-bold mb-3">Ready to Train at FITZONE?</h2>
+                    <p class="fz-text-muted mb-3">
+                        42 Performance Boulevard, Fitness District &bull; Open Daily: 5:00 AM – 11:00 PM
+                    </p>
+                    <div class="d-flex flex-wrap gap-4 small fz-text-muted">
+                        <span><i data-lucide="phone" class="fz-accent me-1" style="width:15px;"></i> +91 98765 43210</span>
+                        <span><i data-lucide="mail" class="fz-accent me-1" style="width:15px;"></i> hello@fitzone.club</span>
+                    </div>
+                </div>
+                <div class="col-lg-5 text-lg-end">
+                    <a href="/register" class="btn btn-fz-primary btn-lg">Create Free Account</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<%- include('partials/footer') %>

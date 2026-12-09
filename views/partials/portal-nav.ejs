@@ -1,0 +1,25 @@
+<div class="fz-card p-3 mb-4">
+    <div class="d-flex flex-wrap align-items-center justify-content-between gap-2">
+        <div class="d-flex flex-wrap gap-2">
+            <% if (role === 'MEMBER') { %>
+                <a href="/member/dashboard" class="btn btn-sm <%= active === 'dashboard' ? 'btn-fz-primary' : 'btn-fz-outline' %>">Dashboard</a>
+                <a href="/member/membership" class="btn btn-sm <%= active === 'membership' ? 'btn-fz-primary' : 'btn-fz-outline' %>">Membership</a>
+                <a href="/member/workouts" class="btn btn-sm <%= active === 'workouts' ? 'btn-fz-primary' : 'btn-fz-outline' %>">Workouts</a>
+                <a href="/member/trainers" class="btn btn-sm <%= active === 'trainers' ? 'btn-fz-primary' : 'btn-fz-outline' %>">Trainers & Plans</a>
+                <a href="/member/profile" class="btn btn-sm <%= active === 'profile' ? 'btn-fz-primary' : 'btn-fz-outline' %>">Profile</a>
+            <% } else if (role === 'TRAINER') { %>
+                <a href="/trainer/dashboard" class="btn btn-sm <%= active === 'dashboard' ? 'btn-fz-primary' : 'btn-fz-outline' %>">Dashboard</a>
+                <a href="/trainer/plans" class="btn btn-sm <%= active === 'plans' ? 'btn-fz-primary' : 'btn-fz-outline' %>">Workout Plans</a>
+            <% } else if (role === 'ADMIN') { %>
+                <a href="/admin/dashboard" class="btn btn-sm <%= active === 'dashboard' ? 'btn-fz-primary' : 'btn-fz-outline' %>">Dashboard</a>
+                <a href="/admin/members" class="btn btn-sm <%= active === 'members' ? 'btn-fz-primary' : 'btn-fz-outline' %>">Members</a>
+                <a href="/admin/trainers" class="btn btn-sm <%= active === 'trainers' ? 'btn-fz-primary' : 'btn-fz-outline' %>">Trainers</a>
+                <a href="/admin/plans" class="btn btn-sm <%= active === 'plans' ? 'btn-fz-primary' : 'btn-fz-outline' %>">Plans</a>
+                <a href="/admin/memberships" class="btn btn-sm <%= active === 'memberships' ? 'btn-fz-primary' : 'btn-fz-outline' %>">Subscriptions</a>
+                <a href="/admin/assignments" class="btn btn-sm <%= active === 'assignments' ? 'btn-fz-primary' : 'btn-fz-outline' %>">Assignments</a>
+                <a href="/admin/workouts" class="btn btn-sm <%= active === 'workouts' ? 'btn-fz-primary' : 'btn-fz-outline' %>">Workouts</a>
+            <% } %>
+        </div>
+        <span class="fz-badge-accent"><%= role %> PORTAL</span>
+    </div>
+</div>

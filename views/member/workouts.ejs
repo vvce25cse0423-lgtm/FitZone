@@ -1,0 +1,93 @@
+<%- include('../partials/head', { pageTitle: 'My Workouts' }) %>
+<%- include('../partials/navbar') %>
+<div class="container py-4">
+    <%- include('../partials/portal-nav', { role: 'MEMBER', active: 'workouts' }) %>
+    <%- include('../partials/alerts') %>
+
+    <div class="row g-4">
+        <div class="col-lg-4">
+            <div class="fz-card">
+                <h5 class="fw-bold mb-3"><%= editWorkout ? 'Edit Workout' : 'Log Workout' %></h5>
+                <form action="/member/workouts/save" method="post">
+                    <input type="hidden" name="id" value="<%= editWorkout ? editWorkout.id : '' %>">
+                    <div class="mb-3">
+                        <label class="form-label small fw-semibold">Exercise</label>
+                        <select name="exerciseId" class="form-select fz-input">
+                            <option value="">-- Custom Exercise --</option>
+                            <% exercises.forEach(ex => { %>
+                                <option value="<%= ex.id %>" <%= editWorkout && editWorkout.exercise_id == ex.id ? 'selected' : '' %>><%= ex.name %> (<%= ex.muscle_group %>)</option>
+                            <% }) %>
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label small fw-semibold">Or Custom Name</label>
+                        <input type="text" name="exerciseName" class="form-control fz-input" value="<%= editWorkout ? editWorkout.exercise_name : '' %>" placeholder="e.g. Incline Dumbbell Press">
+                    </div>
+                    <div class="row g-2 mb-3">
+                        <div class="col-4">
+                            <label class="form-label small fw-semibold">Weight (kg)</label>
+                            <input type="number" step="0.5" min="0" name="weightKg" class="form-control fz-input" value="<%= editWorkout ? editWorkout.weight_kg : 20 %>" required>
+                        </div>
+                        <div class="col-4">
+                            <label class="form-label small fw-semibold">Sets</label>
+                            <input type="number" min="1" name="sets" class="form-control fz-input" value="<%= editWorkout ? editWorkout.sets : 3 %>" required>
+                        </div>
+                        <div class="col-4">
+                            <label class="form-label small fw-semibold">Reps</label>
+                            <input type="number" min="1" name="reps" class="form-control fz-input" value="<%= editWorkout ? editWorkout.reps : 10 %>" required>
+                        </div>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label small fw-semibold">Date</label>
+                        <input type="date" name="workoutDate" class="form-control fz-input" value="<%= editWorkout ? String(editWorkout.workout_date).slice(0,10) : new Date().toISOString().slice(0,10) %>" required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label small fw-semibold">Notes</label>
+                        <textarea name="notes" rows="2" class="form-control fz-input"><%= editWorkout ? (editWorkout.notes || '') : '' %></textarea>
+                    </div>
+                    <div class="d-flex gap-2">
+                        <button type="submit" class="btn btn-fz-primary flex-grow-1"><%= editWorkout ? 'Update' : 'Log Session' %></button>
+                        <% if (editWorkout) { %><a href="/member/workouts" class="btn btn-fz-outline">Cancel</a><% } %>
+                    </div>
+                </form>
+            </div>
+        </div>
+        <div class="col-lg-8">
+            <div class="fz-card">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <h5 class="fw-bold mb-0">Workout History</h5>
+                    <span class="fz-badge-accent">Total Volume: <%= Number(totalVolume).toLocaleString('en-IN') %> kg</span>
+                </div>
+                <div class="table-responsive">
+                    <table class="table table-dark table-hover align-middle mb-0">
+                        <thead><tr><th>Date</th><th>Exercise</th><th>Weight</th><th>Sets &times; Reps</th><th>Actions</th></tr></thead>
+                        <tbody>
+                            <% if (workouts.length === 0) { %>
+                                <tr><td colspan="5" class="fz-text-muted">No workouts logged yet.</td></tr>
+                            <% } else { workouts.forEach(w => { %>
+                                <tr>
+                                    <td><%= String(w.workout_date).slice(0,10) %></td>
+                                    <td>
+                                        <div class="fw-semibold"><%= w.exercise_name %></div>
+                                        <% if (w.notes) { %><div class="small fz-text-muted"><%= w.notes %></div><% } %>
+                                    </td>
+                                    <td><%= w.weight_kg %> kg</td>
+                                    <td><%= w.sets %> &times; <%= w.reps %></td>
+                                    <td>
+                                        <div class="d-flex gap-1">
+                                            <a href="/member/workouts?editId=<%= w.id %>" class="btn btn-sm btn-fz-outline">Edit</a>
+                                            <form action="/member/workouts/delete/<%= w.id %>" method="post" class="m-0">
+                                                <button type="submit" class="btn btn-sm btn-outline-danger">Del</button>
+                                            </form>
+                                        </div>
+                                    </td>
+                                </tr>
+                            <% }) } %>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<%- include('../partials/footer') %>

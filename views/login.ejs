@@ -1,0 +1,49 @@
+<%- include('partials/head', { pageTitle: 'Sign In' }) %>
+<%- include('partials/navbar') %>
+
+<div class="container py-5">
+    <div class="row justify-content-center align-items-center" style="min-height: 75vh;">
+        <div class="col-md-6 col-lg-5">
+            <div class="fz-card p-4 p-md-5">
+                <div class="text-center mb-4">
+                    <span class="fz-badge-accent mb-2 d-inline-block">Member &amp; Staff Portal</span>
+                    <h2 class="fw-bold mb-1">Welcome Back</h2>
+                    <p class="fz-text-muted small">Sign in to access your FITZONE dashboard</p>
+                </div>
+
+                <%- include('partials/alerts') %>
+
+                <% if (queryError) { %>
+                    <div class="alert alert-danger border-0 rounded-3 mb-3"
+                         style="background: rgba(255,92,92,0.14); color: #ff8080;">
+                        Invalid email or password. Please try again.
+                    </div>
+                <% } %>
+                <% if (queryLogout) { %>
+                    <div class="alert alert-success border-0 rounded-3 mb-3"
+                         style="background: rgba(183,243,74,0.14); color: #B7F34A;">
+                        You have been signed out securely.
+                    </div>
+                <% } %>
+
+                <form action="/login" method="post">
+                    <div class="mb-3">
+                        <label class="form-label small fw-semibold">Email Address</label>
+                        <input type="email" name="email" class="form-control fz-input" placeholder="you@example.com" required autofocus>
+                    </div>
+                    <div class="mb-4">
+                        <label class="form-label small fw-semibold">Password</label>
+                        <input type="password" name="password" class="form-control fz-input" placeholder="••••••••" required>
+                    </div>
+                    <button type="submit" class="btn btn-fz-primary w-100 mb-3">Sign In</button>
+                </form>
+
+                <div class="text-center small fz-text-muted">
+                    New to FITZONE? <a href="/register" class="fw-semibold">Create a Member Account</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<%- include('partials/footer') %>

@@ -1,0 +1,46 @@
+<%- include('../partials/head', { pageTitle: 'Trainer Dashboard' }) %>
+<%- include('../partials/navbar') %>
+<div class="container py-4">
+    <%- include('../partials/portal-nav', { role: 'TRAINER', active: 'dashboard' }) %>
+    <%- include('../partials/alerts') %>
+
+    <h2 class="fw-bold mb-1">Coach <%= trainer.full_name %></h2>
+    <p class="fz-text-muted small mb-4"><%= trainer.specialization %> &bull; <%= trainer.experience_years %> years experience</p>
+
+    <div class="row g-4 mb-4">
+        <div class="col-md-6">
+            <div class="fz-card">
+                <div class="small fz-text-muted mb-1">Assigned Members</div>
+                <div class="fz-stat-value fz-accent fs-3"><%= assignments.length %></div>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="fz-card">
+                <div class="small fz-text-muted mb-1">Active Workout Plans</div>
+                <div class="fz-stat-value fs-3"><%= planCount %></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="fz-card">
+        <h5 class="fw-bold mb-3">Assigned Members</h5>
+        <div class="table-responsive">
+            <table class="table table-dark table-hover align-middle mb-0">
+                <thead><tr><th>Member</th><th>Email</th><th>Assigned Date</th><th>Action</th></tr></thead>
+                <tbody>
+                    <% if (assignments.length === 0) { %>
+                        <tr><td colspan="4" class="fz-text-muted">No members assigned yet.</td></tr>
+                    <% } else { assignments.forEach(a => { %>
+                        <tr>
+                            <td class="fw-semibold"><%= a.member_name %></td>
+                            <td class="small fz-text-muted"><%= a.member_email %></td>
+                            <td><%= String(a.assigned_date).slice(0,10) %></td>
+                            <td><a href="/trainer/members/<%= a.member_id %>/workouts" class="btn btn-sm btn-fz-outline">View Workouts</a></td>
+                        </tr>
+                    <% }) } %>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+<%- include('../partials/footer') %>

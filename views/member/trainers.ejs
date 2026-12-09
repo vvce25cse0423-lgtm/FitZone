@@ -1,0 +1,60 @@
+<%- include('../partials/head', { pageTitle: 'My Trainers & Plans' }) %>
+<%- include('../partials/navbar') %>
+<div class="container py-4">
+    <%- include('../partials/portal-nav', { role: 'MEMBER', active: 'trainers' }) %>
+
+    <h2 class="fw-bold mb-4">Assigned Trainer &amp; Workout Plans</h2>
+
+    <div class="fz-card mb-4">
+        <h5 class="fw-bold mb-2">Your Assigned Coach</h5>
+        <% if (assignedTrainer) { %>
+            <div class="d-flex flex-wrap align-items-center justify-content-between gap-3">
+                <div>
+                    <h4 class="fw-bold fz-accent mb-1"><%= assignedTrainer.trainer_name %></h4>
+                    <div class="small mb-1"><%= assignedTrainer.specialization %> &bull; <%= assignedTrainer.experience_years %> yrs exp</div>
+                    <div class="small fz-text-muted"><%= assignedTrainer.notes || '' %></div>
+                </div>
+                <span class="fz-pill fz-pill-active">Assigned <%= String(assignedTrainer.assigned_date).slice(0,10) %></span>
+            </div>
+        <% } else { %>
+            <p class="fz-text-muted mb-0">No trainer assigned yet. Contact an admin to get matched with a coach.</p>
+        <% } %>
+    </div>
+
+    <div class="fz-card mb-4">
+        <h5 class="fw-bold mb-3">Your Custom Workout Plans</h5>
+        <% if (workoutPlans.length === 0) { %>
+            <p class="fz-text-muted mb-0">No workout plans created for you yet.</p>
+        <% } else { %>
+            <div class="row g-3">
+                <% workoutPlans.forEach(p => { %>
+                    <div class="col-md-6">
+                        <div class="fz-card h-100">
+                            <div class="d-flex justify-content-between mb-2">
+                                <h6 class="fw-bold mb-0"><%= p.title %></h6>
+                                <span class="fz-badge-accent"><%= p.difficulty_level %></span>
+                            </div>
+                            <div class="small fz-accent mb-2">Goal: <%= p.goal %> &bull; Coach: <%= p.trainer_name %></div>
+                            <p class="small fz-text-muted mb-0" style="white-space: pre-line;"><%= p.schedule_details %></p>
+                        </div>
+                    </div>
+                <% }) %>
+            </div>
+        <% } %>
+    </div>
+
+    <h5 class="fw-bold mb-3">All Active Trainers</h5>
+    <div class="row g-4">
+        <% trainers.forEach(t => { %>
+            <div class="col-md-4">
+                <div class="fz-card h-100">
+                    <img src="<%= t.profile_image_url || 'https://images.unsplash.com/photo-1571019614242-c5c5dee9f50b?auto=format&fit=crop&w=600&q=80' %>" class="fz-trainer-img" alt="Trainer">
+                    <h6 class="fw-bold mb-1"><%= t.full_name %></h6>
+                    <div class="small fz-accent mb-2"><%= t.specialization %> (<%= t.experience_years %> yrs)</div>
+                    <p class="small fz-text-muted mb-0"><%= t.bio %></p>
+                </div>
+            </div>
+        <% }) %>
+    </div>
+</div>
+<%- include('../partials/footer') %>

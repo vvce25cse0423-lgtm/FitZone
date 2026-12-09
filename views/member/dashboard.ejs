@@ -1,0 +1,73 @@
+<%- include('../partials/head', { pageTitle: 'Member Dashboard' }) %>
+<%- include('../partials/navbar') %>
+<div class="container py-4">
+    <%- include('../partials/portal-nav', { role: 'MEMBER', active: 'dashboard' }) %>
+    <%- include('../partials/alerts') %>
+
+    <div class="d-flex flex-wrap justify-content-between align-items-center mb-4">
+        <div>
+            <h2 class="fw-bold mb-1">Welcome, <%= member.full_name %></h2>
+            <p class="fz-text-muted small mb-0">Member ID: <span class="fz-accent"><%= member.membership_number || 'Pending' %></span></p>
+        </div>
+        <a href="/member/workouts" class="btn btn-fz-primary">+ Log Workout</a>
+    </div>
+
+    <div class="row g-4 mb-4">
+        <div class="col-md-3 col-6">
+            <div class="fz-card h-100">
+                <div class="small fz-text-muted mb-1">Membership</div>
+                <div class="fz-stat-value fz-accent fs-4"><%= activeMembership ? activeMembership.plan_name : 'None' %></div>
+                <div class="small fz-text-muted"><%= activeMembership ? 'Ends ' + String(activeMembership.end_date).slice(0,10) : 'Select a plan' %></div>
+            </div>
+        </div>
+        <div class="col-md-3 col-6">
+            <div class="fz-card h-100">
+                <div class="small fz-text-muted mb-1">Workouts Logged</div>
+                <div class="fz-stat-value fs-4"><%= stats.totalWorkouts %></div>
+                <div class="small fz-text-muted">All-time sessions</div>
+            </div>
+        </div>
+        <div class="col-md-3 col-6">
+            <div class="fz-card h-100">
+                <div class="small fz-text-muted mb-1">Total Volume</div>
+                <div class="fz-stat-value fz-accent fs-4"><%= Number(stats.totalVolume).toLocaleString('en-IN') %> kg</div>
+                <div class="small fz-text-muted">Weight &times; Sets &times; Reps</div>
+            </div>
+        </div>
+        <div class="col-md-3 col-6">
+            <div class="fz-card h-100">
+                <div class="small fz-text-muted mb-1">Assigned Trainer</div>
+                <div class="fz-stat-value fs-5"><%= assignedTrainer ? assignedTrainer.trainer_name : 'Unassigned' %></div>
+                <div class="small fz-text-muted"><%= assignedTrainer ? assignedTrainer.specialization : 'Ask admin to assign' %></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="fz-card">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+            <h5 class="fw-bold mb-0">Recent Workouts</h5>
+            <a href="/member/workouts" class="small">View All &rarr;</a>
+        </div>
+        <% if (recentWorkouts.length === 0) { %>
+            <p class="fz-text-muted mb-0">No workouts logged yet. Start by logging your first session!</p>
+        <% } else { %>
+            <div class="table-responsive">
+                <table class="table table-dark table-hover align-middle mb-0">
+                    <thead><tr><th>Date</th><th>Exercise</th><th>Weight</th><th>Sets &times; Reps</th><th>Volume</th></tr></thead>
+                    <tbody>
+                        <% recentWorkouts.forEach(w => { %>
+                            <tr>
+                                <td><%= String(w.workout_date).slice(0,10) %></td>
+                                <td class="fw-semibold"><%= w.exercise_name %></td>
+                                <td><%= w.weight_kg %> kg</td>
+                                <td><%= w.sets %> &times; <%= w.reps %></td>
+                                <td class="fz-accent fw-semibold"><%= (Number(w.weight_kg) * w.sets * w.reps).toLocaleString('en-IN') %> kg</td>
+                            </tr>
+                        <% }) %>
+                    </tbody>
+                </table>
+            </div>
+        <% } %>
+    </div>
+</div>
+<%- include('../partials/footer') %>

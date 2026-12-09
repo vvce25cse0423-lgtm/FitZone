@@ -1,0 +1,70 @@
+<%- include('../partials/head', { pageTitle: 'My Membership' }) %>
+<%- include('../partials/navbar') %>
+<div class="container py-4">
+    <%- include('../partials/portal-nav', { role: 'MEMBER', active: 'membership' }) %>
+    <%- include('../partials/alerts') %>
+
+    <h2 class="fw-bold mb-4">Membership &amp; Plans</h2>
+
+    <% if (activeMembership) { %>
+        <div class="fz-card fz-plan-popular mb-4">
+            <div class="d-flex flex-wrap justify-content-between align-items-center gap-3">
+                <div>
+                    <span class="fz-pill fz-pill-active mb-2 d-inline-block">ACTIVE MEMBERSHIP</span>
+                    <h4 class="fw-bold mb-1"><%= activeMembership.plan_name %> Plan</h4>
+                    <p class="fz-text-muted small mb-0">
+                        Valid from <%= String(activeMembership.start_date).slice(0,10) %> to <%= String(activeMembership.end_date).slice(0,10) %>
+                        &bull; Ref: <%= activeMembership.payment_reference %>
+                    </p>
+                </div>
+                <div class="text-md-end">
+                    <div class="fz-stat-value fz-accent fs-4">₹<%= Number(activeMembership.amount_paid).toLocaleString('en-IN') %></div>
+                </div>
+            </div>
+        </div>
+    <% } %>
+
+    <div class="row g-4 mb-5">
+        <% plans.forEach(plan => { %>
+            <div class="col-md-4">
+                <div class="fz-card h-100 d-flex flex-column <%= plan.popular ? 'fz-plan-popular' : '' %>">
+                    <h5 class="fw-bold"><%= plan.name %></h5>
+                    <div class="mb-2">
+                        <span class="fs-3 fw-bold fz-accent">₹<%= Number(plan.price).toLocaleString('en-IN') %></span>
+                        <span class="fz-text-muted small">/ <%= plan.duration_months %> mo</span>
+                    </div>
+                    <p class="small fz-text-muted flex-grow-1"><%= plan.description %></p>
+                    <form action="/member/membership/select" method="post">
+                        <input type="hidden" name="planId" value="<%= plan.id %>">
+                        <input type="text" name="paymentNote" class="form-control fz-input form-control-sm mb-2" placeholder="Payment note (optional)">
+                        <button type="submit" class="btn btn-sm w-100 <%= plan.popular ? 'btn-fz-primary' : 'btn-fz-outline' %>">Activate Plan</button>
+                    </form>
+                </div>
+            </div>
+        <% }) %>
+    </div>
+
+    <div class="fz-card">
+        <h5 class="fw-bold mb-3">Membership History</h5>
+        <div class="table-responsive">
+            <table class="table table-dark table-hover align-middle mb-0">
+                <thead><tr><th>Plan</th><th>Start</th><th>End</th><th>Status</th><th>Amount</th><th>Ref</th></tr></thead>
+                <tbody>
+                    <% if (history.length === 0) { %>
+                        <tr><td colspan="6" class="fz-text-muted">No membership records yet.</td></tr>
+                    <% } else { history.forEach(m => { %>
+                        <tr>
+                            <td class="fw-semibold"><%= m.plan_name %></td>
+                            <td><%= String(m.start_date).slice(0,10) %></td>
+                            <td><%= String(m.end_date).slice(0,10) %></td>
+                            <td><span class="fz-pill fz-pill-active"><%= m.status %></span></td>
+                            <td>₹<%= Number(m.amount_paid).toLocaleString('en-IN') %></td>
+                            <td class="small fz-text-muted"><%= m.payment_reference %></td>
+                        </tr>
+                    <% }) } %>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+<%- include('../partials/footer') %>
