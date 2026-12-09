@@ -104,7 +104,7 @@ app.get('/member/dashboard', requireRole('MEMBER'), wrap(async (req, res) => {
            FROM trainer_assignments ta
            JOIN users u ON ta.trainer_id = u.id
            JOIN trainers t ON ta.trainer_id = t.user_id
-           WHERE ta.member_id = $1 AND ta.active = true ORDER BY ta.id DESC LIMIT 1`, [memberId])
+           WHERE ta.member_id = $1 AND ta.status = 'ACTIVE' ORDER BY ta.id DESC LIMIT 1`, [memberId])
   ]);
 
   const workouts = workRes.rows;
@@ -229,7 +229,7 @@ app.get('/member/trainers', requireRole('MEMBER'), wrap(async (req, res) => {
   const [assignRes, plansRes, trainersRes] = await Promise.all([
     query(`SELECT ta.*, u.full_name AS trainer_name, t.specialization, t.experience_years
            FROM trainer_assignments ta JOIN users u ON ta.trainer_id = u.id JOIN trainers t ON ta.trainer_id = t.user_id
-           WHERE ta.member_id = $1 AND ta.active = true ORDER BY ta.id DESC LIMIT 1`, [memberId]),
+           WHERE ta.member_id = $1 AND ta.status = 'ACTIVE' ORDER BY ta.id DESC LIMIT 1`, [memberId]),
     query(`SELECT wp.*, u.full_name AS trainer_name FROM workout_plans wp
            JOIN users u ON wp.trainer_id = u.id WHERE wp.member_id = $1 ORDER BY wp.id DESC`, [memberId]),
     query(`SELECT u.id, u.full_name, t.specialization, t.experience_years, t.profile_image_url, t.bio
@@ -250,7 +250,7 @@ app.get('/trainer/dashboard', requireRole('TRAINER'), wrap(async (req, res) => {
     query(`SELECT u.*, t.specialization, t.experience_years FROM users u JOIN trainers t ON u.id = t.user_id WHERE u.id = $1`, [trainerId]),
     query(`SELECT ta.*, u.full_name AS member_name, u.email AS member_email
            FROM trainer_assignments ta JOIN users u ON ta.member_id = u.id
-           WHERE ta.trainer_id = $1 AND ta.active = true ORDER BY ta.id DESC`, [trainerId]),
+           WHERE ta.trainer_id = $1 AND ta.status = 'ACTIVE' ORDER BY ta.id DESC`, [trainerId]),
     query('SELECT COUNT(*)::int AS cnt FROM workout_plans WHERE trainer_id = $1', [trainerId])
   ]);
   res.render('trainer/dashboard', {
@@ -263,7 +263,7 @@ app.get('/trainer/dashboard', requireRole('TRAINER'), wrap(async (req, res) => {
 app.get('/trainer/members/:memberId/workouts', requireRole('TRAINER'), wrap(async (req, res) => {
   const memberId = req.params.memberId;
   const auth = await query(
-    'SELECT id FROM trainer_assignments WHERE trainer_id = $1 AND member_id = $2 AND active = true',
+    "SELECT id FROM trainer_assignments WHERE trainer_id = $1 AND member_id = $2 AND status = 'ACTIVE'",
     [req.user.id, memberId]
   );
   if (auth.rows.length === 0) return res.status(403).render('access-denied');
@@ -278,7 +278,7 @@ app.get('/trainer/plans', requireRole('TRAINER'), wrap(async (req, res) => {
   const trainerId = req.user.id;
   const [aRes, pRes] = await Promise.all([
     query(`SELECT ta.member_id, u.full_name AS member_name FROM trainer_assignments ta
-           JOIN users u ON ta.member_id = u.id WHERE ta.trainer_id = $1 AND ta.active = true`, [trainerId]),
+           JOIN users u ON ta.member_id = u.id WHERE ta.trainer_id = $1 AND ta.status = 'ACTIVE'`, [trainerId]),
     query(`SELECT wp.*, u.full_name AS member_name FROM workout_plans wp
            JOIN users u ON wp.member_id = u.id WHERE wp.trainer_id = $1 ORDER BY wp.id DESC`, [trainerId])
   ]);
@@ -456,9 +456,9 @@ app.get('/admin/assignments', requireRole('ADMIN'), wrap(async (req, res) => {
 
 app.post('/admin/assignments/assign', requireRole('ADMIN'), wrap(async (req, res) => {
   const { memberId, trainerId, notes } = req.body;
-  await query('UPDATE trainer_assignments SET active = false WHERE member_id = $1 AND active = true', [memberId]);
+  await query("UPDATE trainer_assignments SET status = 'INACTIVE' WHERE member_id = $1 AND status = 'ACTIVE'", [memberId]);
   await query(
-    'INSERT INTO trainer_assignments (member_id, trainer_id, assigned_date, active, notes) VALUES ($1, $2, CURRENT_DATE, true, $3)',
+    "INSERT INTO trainer_assignments (member_id, trainer_id, assigned_date, status, notes) VALUES ($1, $2, CURRENT_DATE, 'ACTIVE', $3)",
     [memberId, trainerId, notes || null]
   );
   setFlash(res, 'success', 'Trainer assigned to member successfully.');

@@ -41,7 +41,7 @@
                                     <td class="fw-semibold"><%= a.member_name %></td>
                                     <td class="fz-accent"><%= a.trainer_name %></td>
                                     <td><%= String(a.assigned_date).slice(0,10) %></td>
-                                    <td><span class="fz-pill fz-pill-active"><%= a.active ? 'ACTIVE' : 'INACTIVE' %></span></td>
+                                    <td><span class="fz-pill fz-pill-active"><%= a.status || 'ACTIVE' %></span></td>
                                 </tr>
                             <% }) %>
                         </tbody>

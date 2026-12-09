@@ -175,10 +175,10 @@ async function initializeDatabase() {
     CREATE TABLE IF NOT EXISTS trainer_assignments (
       id BIGSERIAL PRIMARY KEY,
       member_id BIGINT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
-      trainer_id BIGINT NOT NULL REFERENCES trainers(user_id) ON DELETE CASCADE,
-      assigned_date DATE NOT NULL,
-      active BOOLEAN NOT NULL DEFAULT TRUE,
-      notes VARCHAR(300),
+      trainer_id BIGINT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+      assigned_date DATE NOT NULL DEFAULT CURRENT_DATE,
+      status VARCHAR(20) NOT NULL DEFAULT 'ACTIVE' CHECK (status IN ('ACTIVE', 'INACTIVE')),
+      notes VARCHAR(255),
       created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
       updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
     );
@@ -308,8 +308,8 @@ async function seedDemoAccounts(p) {
     }
 
     await p.query(
-      `INSERT INTO trainer_assignments (member_id, trainer_id, assigned_date, active, notes)
-       VALUES ($1, $2, CURRENT_DATE, true, 'Demo strength coaching assignment')`,
+      `INSERT INTO trainer_assignments (member_id, trainer_id, assigned_date, status, notes)
+       VALUES ($1, $2, CURRENT_DATE, 'ACTIVE', 'Demo strength coaching assignment')`,
       [memberId, t1Id]
     );
 
